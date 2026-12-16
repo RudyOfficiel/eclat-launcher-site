@@ -81,7 +81,7 @@ export function Gallery() {
     >
       <span
         aria-hidden="true"
-        className="eclat-orb pointer-events-none -left-40 top-10 opacity-25"
+        className="eclat-orb eclat-orb-soft pointer-events-none -left-40 top-10"
       />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">

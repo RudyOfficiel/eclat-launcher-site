@@ -196,7 +196,6 @@ section[id] {
   position: absolute;
   border-radius: 9999px;
   opacity: 0.45;
-  will-change: transform;
   background: radial-gradient(
     closest-side,
     color-mix(in srgb, var(--accent) 55%, transparent),
@@ -225,6 +224,10 @@ section[id] {
     transparent
   );
   animation: eclat-drift-b 26s ease-in-out infinite alternate;
+}
+
+.eclat-orb-soft {
+  opacity: 0.25;
 }
 
 [data-theme="light"] .eclat-orb {
