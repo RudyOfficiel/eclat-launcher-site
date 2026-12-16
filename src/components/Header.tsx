@@ -40,8 +40,8 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
         scrolled || menuOpen
-          ? "border-line bg-bg/85 shadow-[0_18px_50px_-34px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-          : "border-transparent bg-bg/35 backdrop-blur-md",
+          ? "border-line bg-bg/95 shadow-[0_18px_50px_-34px_rgba(0,0,0,0.9)]"
+          : "border-transparent bg-bg/60",
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-3 px-5 sm:px-8">
@@ -138,7 +138,7 @@ export function Header() {
       {menuOpen && (
         <div
           id="menu-mobile"
-          className="border-t border-line bg-bg/95 backdrop-blur-xl lg:hidden"
+          className="border-t border-line bg-bg lg:hidden"
         >
           <nav
             aria-label="Navigation mobile"

@@ -45,7 +45,7 @@ export function Hero() {
               href={release.downloadUrl}
               variant="primary"
               size="lg"
-              className="eclat-cta-glow w-full whitespace-nowrap sm:w-auto"
+              className="w-full whitespace-nowrap sm:w-auto"
             >
               <WindowsIcon className="h-[18px] w-[18px]" />
               Télécharger pour Windows
@@ -81,27 +81,28 @@ export function Hero() {
         <div className="animate-eclat-rise relative mx-auto w-full max-w-[760px] [animation-delay:160ms] xl:max-w-none">
           <div
             aria-hidden="true"
-            className="absolute -inset-8 -z-10 rounded-[48px] bg-accent/15 blur-3xl"
+            className="eclat-glow absolute -inset-8 -z-10 rounded-[48px]"
           />
 
-          <div className="relative rounded-[26px] border border-line-strong bg-panel/70 p-1.5 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:p-2">
+          <div className="relative rounded-[26px] border border-line-strong bg-panel/90 p-1.5 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)] sm:p-2">
             <div className="overflow-hidden rounded-[20px] border border-line bg-bg">
               <img
                 src={asset("captures/01-accueil.png")}
                 width={1280}
                 height={860}
                 alt="La page d'accueil d'Éclat Launcher : profil actif, bouton JOUER et démarrage en 5 étapes."
+                decoding="async"
                 className="h-auto w-full"
               />
             </div>
           </div>
 
-          <div className="animate-eclat-float absolute -top-5 right-4 hidden items-center gap-2.5 rounded-2xl border border-line-strong bg-bg/85 px-3.5 py-2.5 text-xs font-medium text-text shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl md:flex">
+          <div className="animate-eclat-float absolute -top-5 right-4 hidden items-center gap-2.5 rounded-2xl border border-line-strong bg-bg/95 px-3.5 py-2.5 text-xs font-medium text-text shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)] md:flex">
             <Monitor className="h-4 w-4 text-accent" aria-hidden="true" />
             Windows 10 / 11 · 64 bits
           </div>
 
-          <div className="animate-eclat-float absolute -bottom-6 -left-3 hidden items-center gap-3 rounded-2xl border border-line-strong bg-bg/90 px-4 py-3 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl [animation-delay:1.2s] sm:flex">
+          <div className="animate-eclat-float absolute -bottom-6 -left-3 hidden items-center gap-3 rounded-2xl border border-line-strong bg-bg/95 px-4 py-3 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)] [animation-delay:1.2s] sm:flex">
             <span className="grid h-9 w-9 place-items-center rounded-xl border border-accent/25 bg-accent-soft text-accent">
               <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
             </span>

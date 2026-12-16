@@ -110,7 +110,7 @@ export function Faq() {
               <details
                 key={faq.question}
                 open={index === 0}
-                className="faq-item group rounded-2xl border border-line bg-panel/75 px-5 backdrop-blur-xl transition-colors open:border-accent/25 open:bg-panel"
+                className="faq-item group rounded-2xl border border-line bg-panel/95 px-5 transition-colors open:border-accent/25 open:bg-panel"
               >
                 <summary className="flex cursor-pointer items-center justify-between gap-4 py-4 text-left text-[14px] font-medium text-text">
                   {faq.question}

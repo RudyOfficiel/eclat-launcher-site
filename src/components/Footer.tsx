@@ -60,7 +60,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-bg-elevated/60">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-44 left-1/2 h-80 w-[720px] max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+        className="eclat-glow pointer-events-none absolute -bottom-44 left-1/2 h-80 w-[720px] max-w-full -translate-x-1/2 rounded-full"
       />
       <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_2fr]">

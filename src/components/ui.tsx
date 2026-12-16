@@ -3,7 +3,7 @@ import { cn } from "../lib/cn";
 
 /** Style de carte partagé par les sections du site (verre sombre + liseré). */
 export const cardStyles =
-  "hairline rounded-[20px] border border-line bg-panel/80 shadow-[var(--shadow-panel)] backdrop-blur-xl";
+  "hairline rounded-[20px] border border-line bg-panel/95 shadow-[var(--shadow-panel)]";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";

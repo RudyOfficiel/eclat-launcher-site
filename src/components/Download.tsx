@@ -80,6 +80,7 @@ export function Download() {
               src={asset("backgrounds/hero.jpg")}
               alt=""
               loading="lazy"
+              decoding="async"
               className="hero-backdrop absolute inset-0 -z-20 h-full w-full object-cover object-center"
             />
             <div
@@ -103,7 +104,7 @@ export function Download() {
                     href={release.downloadUrl}
                     variant="primary"
                     size="lg"
-                    className="eclat-cta-glow w-full whitespace-nowrap sm:w-auto"
+                    className="w-full whitespace-nowrap sm:w-auto"
                   >
                     <DownloadIcon
                       className="h-[18px] w-[18px]"
@@ -142,7 +143,7 @@ export function Download() {
                 {steps.map((step, index) => (
                   <li
                     key={step.title}
-                    className="flex gap-4 rounded-2xl border border-line bg-bg/55 p-4 backdrop-blur-xl"
+                    className="flex gap-4 rounded-2xl border border-line bg-bg/70 p-4"
                   >
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent-soft font-display text-[12px] font-semibold text-accent">
                       0{index + 1}

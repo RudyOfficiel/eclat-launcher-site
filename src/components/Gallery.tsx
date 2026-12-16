@@ -81,7 +81,7 @@ export function Gallery() {
     >
       <span
         aria-hidden="true"
-        className="eclat-orb pointer-events-none -left-40 top-10 opacity-15"
+        className="eclat-orb pointer-events-none -left-40 top-10 opacity-25"
       />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -159,6 +159,7 @@ export function Gallery() {
                       alt={shot.alt}
                       {...(shot.portrait ? {} : { width: 1280, height: 860 })}
                       loading="lazy"
+                      decoding="async"
                       className={cn(
                         "block h-auto",
                         shot.portrait
