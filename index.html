@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08080b" />
+    <title>Éclat Launcher — Launcher Minecraft Java Edition pour Windows</title>
+    <meta
+      name="description"
+      content="Éclat Launcher installe et lance Minecraft Java Edition sur Windows 10 et 11 : profils isolés, Fabric, Quilt, Forge, NeoForge, mods Modrinth, sauvegardes et mises à jour signées. Gratuit, open source, sans compte."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Éclat Launcher" />
+    <meta property="og:title" content="Éclat Launcher — Votre prochain monde commence ici." />
+    <meta
+      property="og:description"
+      content="Le launcher Minecraft Java Edition pour Windows : profils isolés, téléchargements vérifiés, mods Modrinth et mises à jour signées. Gratuit et open source."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/RudyOfficiel/eclat-launcher-site/main/public/backgrounds/hero.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Paysage Minecraft au coucher du soleil, image de fond d'Éclat Launcher"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/RudyOfficiel/eclat-launcher-site/main/public/backgrounds/hero.jpg"
+    />
+    <link rel="icon" type="image/svg+xml" href="/brand/mark.svg" />
+    <link rel="preload" as="image" href="/backgrounds/hero.jpg" />
+    <script>
+      // Doit rester synchronisé avec STORAGE_KEY dans src/hooks/useTheme.ts.
+      try {
+        var stored = localStorage.getItem("eclat-site-theme");
+        if (stored === "light" || stored === "dark") {
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

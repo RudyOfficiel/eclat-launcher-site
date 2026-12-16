@@ -1,0 +1,69 @@
+# Éclat Launcher — Site officiel
+
+Site vitrine d'Éclat Launcher, le launcher Minecraft Java Edition pour Windows 10 et 11.
+Interface React en français, construite avec Vite, TypeScript et Tailwind CSS 4, dans la
+même identité que l'application : fond sombre, accent ambre, logo étoile et polices Sora
+et Inter.
+
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Dépôt de l'application](https://img.shields.io/badge/application-eclat--launcher-f5a524.svg)](https://github.com/RudyOfficiel/eclat-launcher)
+
+**NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+Éclat Launcher est un projet indépendant, non approuvé ni associé à Mojang Studios ou Microsoft.
+
+![Capture de l'application affichée sur le site](public/captures/01-accueil.png)
+
+## Contenu du site
+
+- **Accueil** : présentation, capture réelle de l'application et bouton de téléchargement.
+- **Fonctionnalités** : profils isolés, cinq moteurs de jeu, mods Modrinth, sauvegardes,
+  mises à jour signées, téléchargements vérifiés, matériel, apparence.
+- **Aperçu** : galerie à onglets avec les captures réelles de l'application, utilisable à
+  la souris et aux flèches du clavier.
+- **Télécharger** : lit la dernière Release GitHub de l'application et affiche la version,
+  la taille et le lien de l'installeur. En cas d'échec réseau, la version de repli (v0.4.2)
+  reste affichée. La section rappelle aussi la configuration requise et l'avertissement
+  SmartScreen.
+- **Transparence** : les limites réelles du projet, reprises du README de l'application.
+- **FAQ** et pied de page avec les liens GitHub, la licence MIT et la mention Mojang.
+
+Le site est en thème sombre par défaut et propose un thème clair ; le choix est gardé dans
+le stockage local du navigateur. Aucun compte, aucun cookie, aucun outil d'analyse.
+
+## Développement
+
+```bash
+npm ci
+npm run dev      # serveur local sur http://localhost:3000
+npm run build    # vérification TypeScript + build de production dans dist/
+npm run preview  # prévisualiser le build
+```
+
+## Structure
+
+```text
+index.html              page HTML (métadonnées, thème initial)
+public/
+  brand/mark.svg        logo étoile
+  backgrounds/hero.jpg  image de fond
+  captures/             captures réelles de l'application
+src/
+  components/           sections du site (Header, Hero, Features, Gallery, Download, Roadmap, Faq, Footer…)
+  hooks/useTheme.ts     thème sombre/clair persisté
+  lib/release.tsx       lecture de la dernière Release GitHub (avec repli)
+  lib/cn.ts             fusion des classes Tailwind
+  styles/globals.css    thème, animations et variables CSS
+```
+
+## Dépôt de l'application
+
+L'application, son moteur Rust et ses releases se trouvent dans
+[RudyOfficiel/eclat-launcher](https://github.com/RudyOfficiel/eclat-launcher).
+
+## Licence et mentions
+
+Code publié sous licence [MIT](LICENSE).
+
+Minecraft est une marque de Mojang Studios. Éclat Launcher n'est ni approuvé ni affilié à
+Mojang Studios ou Microsoft. Les captures d'écran et l'image de fond proviennent du dépôt
+de l'application.

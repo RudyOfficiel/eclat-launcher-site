@@ -1,0 +1,190 @@
+import { useState, type KeyboardEvent } from "react";
+import { Download, Home, Puzzle, Sparkles } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { cn } from "../lib/cn";
+import { Reveal } from "./Reveal";
+import { cardStyles } from "./ui";
+
+interface Shot {
+  id: string;
+  tab: string;
+  title: string;
+  text: string;
+  icon: LucideIcon;
+  src: string;
+  alt: string;
+  portrait?: boolean;
+}
+
+const shots: Shot[] = [
+  {
+    id: "accueil",
+    tab: "Accueil",
+    title: "Accueil",
+    text: "Profil actif, état de la version et lancement en 5 étapes réelles. Le bouton JOUER lance le jeu ; s'il manque la version ou le loader, il propose de l'installer d'abord.",
+    icon: Home,
+    src: "/captures/01-accueil.png",
+    alt: "Page d'accueil d'Éclat Launcher avec le profil actif, le bouton JOUER et le démarrage en 5 étapes.",
+  },
+  {
+    id: "mods",
+    tab: "Mods",
+    title: "Mods",
+    text: "Les mods les plus téléchargés sur Modrinth pour la version et le loader du profil, sans recherche. Chaque fichier est vérifié par SHA-1 avant l'installation.",
+    icon: Puzzle,
+    src: "/captures/02-mods.png",
+    alt: "Onglet Mods d'Éclat Launcher montrant les mods les plus téléchargés sur Modrinth, dont Fabric API et Sodium.",
+  },
+  {
+    id: "mises-a-jour",
+    tab: "Mises à jour",
+    title: "Mises à jour",
+    text: "Un bandeau doré prévient quand une nouvelle version est prête. Tu confirmes, Éclat vérifie la signature du paquet, l'installe et redémarre.",
+    icon: Sparkles,
+    src: "/captures/03-bandeau-mise-a-jour.png",
+    alt: "Bandeau doré d'Éclat Launcher annonçant une mise à jour disponible au-dessus de la page d'accueil.",
+  },
+  {
+    id: "telechargement",
+    tab: "Téléchargement",
+    title: "Téléchargement animé",
+    text: "Aperçu animé du téléchargement d'une mise à jour : progression, vérification de la signature puis installation, sans quitter le launcher.",
+    icon: Download,
+    src: "/captures/04-telechargement-anime.gif",
+    alt: "Aperçu animé du téléchargement d'une mise à jour dans Éclat Launcher, avec un anneau de progression doré.",
+    portrait: true,
+  },
+];
+
+export function Gallery() {
+  const [activeId, setActiveId] = useState(shots[0].id);
+  const activeIndex = Math.max(
+    0,
+    shots.findIndex((shot) => shot.id === activeId),
+  );
+  const active = shots[activeIndex] ?? shots[0];
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const step = event.key === "ArrowRight" ? 1 : shots.length - 1;
+    const nextIndex = (index + step) % shots.length;
+    setActiveId(shots[nextIndex].id);
+    document.getElementById(`onglet-${shots[nextIndex].id}`)?.focus();
+  }
+
+  return (
+    <section
+      id="apercu"
+      className="relative overflow-hidden border-y border-line bg-bg-elevated/40 py-20 sm:py-28"
+    >
+      <span
+        aria-hidden="true"
+        className="eclat-orb pointer-events-none -left-40 top-10 opacity-15"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="kicker">Aperçu</p>
+            <h2 className="text-balance mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+              Un launcher qui a de l'allure.
+            </h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted">
+              Captures réelles de l'application : thème sombre, accent ambre et
+              typographie soignée, jusqu'aux écrans de mods et de mise à jour.
+            </p>
+          </div>
+          <p className="hidden shrink-0 items-center gap-2 text-[12px] text-subtle md:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            4 aperçus de l'application
+          </p>
+        </Reveal>
+
+        <Reveal className="mt-10" delay={80}>
+          <div className={cn(cardStyles, "rounded-[24px] p-2.5 sm:p-3")}>
+            <div
+              role="tablist"
+              aria-label="Captures de l'application"
+              className="flex flex-wrap gap-1.5 px-1.5 pb-2.5 pt-1 sm:px-2"
+            >
+              {shots.map((shot, index) => {
+                const selected = shot.id === active.id;
+                return (
+                  <button
+                    key={shot.id}
+                    id={`onglet-${shot.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`panneau-${shot.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActiveId(shot.id)}
+                    onKeyDown={(event) => onTabKeyDown(event, index)}
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-[12.5px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
+                      selected
+                        ? "border-accent/30 bg-accent-soft text-accent"
+                        : "border-transparent text-muted hover:border-line hover:bg-panel-strong/70 hover:text-text",
+                    )}
+                  >
+                    <shot.icon className="h-4 w-4" aria-hidden="true" />
+                    {shot.tab}
+                  </button>
+                );
+              })}
+            </div>
+
+            {shots.map((shot) => {
+              const selected = shot.id === active.id;
+              return (
+                <div
+                  key={shot.id}
+                  id={`panneau-${shot.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`onglet-${shot.id}`}
+                  hidden={!selected}
+                  tabIndex={0}
+                  className="overflow-hidden rounded-[18px] border border-line bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+                >
+                  <div
+                    className={
+                      shot.portrait
+                        ? "flex items-center justify-center bg-gradient-to-b from-panel-strong/60 to-bg px-3 py-6"
+                        : undefined
+                    }
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      {...(shot.portrait ? {} : { width: 1280, height: 860 })}
+                      loading="lazy"
+                      className={cn(
+                        "block h-auto",
+                        shot.portrait
+                          ? "mx-auto max-h-[560px] w-auto max-w-full rounded-[12px]"
+                          : "w-full",
+                        selected && "animate-eclat-fade",
+                      )}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+
+            <div
+              key={`legende-${active.id}`}
+              className="animate-eclat-fade flex flex-col gap-1.5 px-4 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-5"
+            >
+              <h3 className="shrink-0 font-display text-[15px] font-semibold tracking-tight text-text sm:w-48">
+                {active.title}
+              </h3>
+              <p className="text-[13.5px] leading-relaxed text-muted">
+                {active.text}
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
