@@ -20,7 +20,7 @@ export default function App() {
           Aller au contenu
         </a>
         <Header />
-        <main id="contenu">
+        <main id="contenu" tabIndex={-1} className="outline-none">
           <Hero />
           <Stats />
           <Features />

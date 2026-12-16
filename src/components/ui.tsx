@@ -22,7 +22,7 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: "h-[52px] px-6 text-[14.5px] sm:px-7",
 };
 
-export function buttonStyles(
+function buttonStyles(
   variant: ButtonVariant = "secondary",
   size: ButtonSize = "md",
   className?: string,

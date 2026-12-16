@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 
-export interface ReleaseInfo {
+interface ReleaseInfo {
   version: string;
   fileName: string;
   downloadUrl: string;

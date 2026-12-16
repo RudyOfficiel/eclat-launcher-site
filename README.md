@@ -51,6 +51,12 @@ publie sur GitHub Pages à l'adresse
 relatifs (`base: "./"` dans `vite.config.ts`), donc le site fonctionne aussi sous un
 sous-chemin ou sur un domaine personnalisé.
 
+Dans les paramètres GitHub du dépôt, la source de GitHub Pages doit être réglée sur
+**GitHub Actions** (déjà fait pour ce dépôt). Les balises `canonical`, `og:url`,
+`og:image` et `twitter:image` de `index.html` pointent en absolu vers
+`https://rudyofficiel.github.io/eclat-launcher-site/` : à mettre à jour si le site passe
+sur un domaine personnalisé.
+
 ## Structure
 
 ```text
@@ -66,6 +72,7 @@ src/
                         Roadmap, Faq, Footer) et briques communes (Logo, icônes, ui, Reveal)
   hooks/useTheme.ts     thème sombre/clair persisté
   lib/release.tsx       lecture de la dernière Release GitHub (avec repli)
+  lib/asset.ts          chemins des fichiers de public/ adaptés au sous-chemin
   lib/cn.ts             fusion des classes Tailwind
   styles/globals.css    thème, animations et variables CSS
 ```

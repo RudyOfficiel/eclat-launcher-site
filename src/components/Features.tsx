@@ -71,7 +71,7 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Zap,
     title: "Pages à la demande",
-    text: "Chaque onglet n'est chargé qu'à son premier affichage : le launcher démarre plus vite et reste fluide, même avec plusieurs profils.",
+    text: "Chaque onglet n'est chargé qu'à son premier affichage\u00A0: le bundle initial reste léger et le launcher reste fluide.",
   },
   {
     icon: Palette,
