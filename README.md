@@ -5,6 +5,8 @@ Interface React en français, construite avec Vite, TypeScript et Tailwind CSS 4
 même identité que l'application : fond sombre, accent ambre, logo étoile et polices Sora
 et Inter.
 
+**Site en ligne :** <https://rudyofficiel.github.io/eclat-launcher-site/>
+
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Dépôt de l'application](https://img.shields.io/badge/application-eclat--launcher-f5a524.svg)](https://github.com/RudyOfficiel/eclat-launcher)
 
@@ -16,12 +18,13 @@ et Inter.
 ## Contenu du site
 
 - **Accueil** : présentation, capture réelle de l'application et bouton de téléchargement.
-- **Fonctionnalités** : profils isolés, cinq moteurs de jeu, mods Modrinth, sauvegardes,
-  mises à jour signées, téléchargements vérifiés, matériel, apparence.
+- **Fonctionnalités** : profils isolés, cinq moteurs de jeu, mods Modrinth, statistiques
+  locales, badges, sauvegardes, mises à jour signées, téléchargements vérifiés, matériel,
+  apparence.
 - **Aperçu** : galerie à onglets avec les captures réelles de l'application, utilisable à
   la souris et aux flèches du clavier.
 - **Télécharger** : lit la dernière Release GitHub de l'application et affiche la version,
-  la taille et le lien de l'installeur. En cas d'échec réseau, la version de repli (v0.4.2)
+  la taille et le lien de l'installeur. En cas d'échec réseau, la version de repli (v0.5.0)
   reste affichée. La section rappelle aussi la configuration requise et l'avertissement
   SmartScreen.
 - **Transparence** : les limites réelles du projet, reprises du README de l'application.
@@ -39,14 +42,25 @@ npm run build    # vérification TypeScript + build de production dans dist/
 npm run preview  # sert le build sur le port 3000 (arrête npm run dev d'abord)
 ```
 
+## Déploiement
+
+Chaque push sur `main` déclenche le workflow GitHub Actions
+`.github/workflows/deploy.yml` : il installe les dépendances, compile le site et le
+publie sur GitHub Pages à l'adresse
+<https://rudyofficiel.github.io/eclat-launcher-site/>. Le build utilise des chemins
+relatifs (`base: "./"` dans `vite.config.ts`), donc le site fonctionne aussi sous un
+sous-chemin ou sur un domaine personnalisé.
+
 ## Structure
 
 ```text
+.github/workflows/deploy.yml   build et publication sur GitHub Pages
 index.html              page HTML (métadonnées, thème initial)
 public/
   brand/mark.svg        logo étoile
   backgrounds/hero.jpg  image de fond
   captures/             captures réelles de l'application
+  og-image.png          image de partage 1200 × 630
 src/
   components/           sections du site (Header, Hero, Stats, Features, Gallery, Download,
                         Roadmap, Faq, Footer) et briques communes (Logo, icônes, ui, Reveal)

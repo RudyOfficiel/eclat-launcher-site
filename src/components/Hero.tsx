@@ -1,4 +1,5 @@
 import { Check, Monitor, ShieldCheck, Sparkles } from "lucide-react";
+import { asset } from "../lib/asset";
 import { REPO_URL, useRelease } from "../lib/release";
 import { GithubIcon, WindowsIcon } from "./icons";
 import { ButtonLink } from "./ui";
@@ -12,7 +13,7 @@ export function Hero() {
     <section id="accueil" className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-20">
         <img
-          src="/backgrounds/hero.jpg"
+          src={asset("backgrounds/hero.jpg")}
           alt=""
           className="hero-backdrop h-full w-full object-cover object-center"
           fetchPriority="high"
@@ -86,7 +87,7 @@ export function Hero() {
           <div className="relative rounded-[26px] border border-line-strong bg-panel/70 p-1.5 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:p-2">
             <div className="overflow-hidden rounded-[20px] border border-line bg-bg">
               <img
-                src="/captures/01-accueil.png"
+                src={asset("captures/01-accueil.png")}
                 width={1280}
                 height={860}
                 alt="La page d'accueil d'Éclat Launcher : profil actif, bouton JOUER et démarrage en 5 étapes."

@@ -22,10 +22,10 @@ export const ISSUES_URL = `${REPO_URL}/issues`;
  * lit ensuite la dernière Release GitHub pour rester à jour tout seul.
  */
 const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "0.4.2",
-  fileName: "Eclat.Launcher_0.4.2_x64-setup.exe",
+  version: "0.5.0",
+  fileName: "Eclat.Launcher_0.5.0_x64-setup.exe",
   downloadUrl:
-    "https://github.com/RudyOfficiel/eclat-launcher/releases/download/v0.4.2/Eclat.Launcher_0.4.2_x64-setup.exe",
+    "https://github.com/RudyOfficiel/eclat-launcher/releases/download/v0.5.0/Eclat.Launcher_0.5.0_x64-setup.exe",
   sizeLabel: "6,3 Mo",
 };
 

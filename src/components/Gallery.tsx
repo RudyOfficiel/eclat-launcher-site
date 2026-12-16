@@ -1,6 +1,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { Download, Home, Puzzle, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { asset } from "../lib/asset";
 import { cn } from "../lib/cn";
 import { Reveal } from "./Reveal";
 import { cardStyles } from "./ui";
@@ -23,7 +24,7 @@ const shots: Shot[] = [
     title: "Accueil",
     text: "Profil actif, état de la version et lancement en 5 étapes réelles. Le bouton JOUER lance le jeu ; s'il manque la version ou le loader, il propose de l'installer d'abord.",
     icon: Home,
-    src: "/captures/01-accueil.png",
+    src: "captures/01-accueil.png",
     alt: "Page d'accueil d'Éclat Launcher avec le profil actif, le bouton JOUER et le démarrage en 5 étapes.",
   },
   {
@@ -32,7 +33,7 @@ const shots: Shot[] = [
     title: "Mods",
     text: "Les mods les plus téléchargés sur Modrinth pour la version et le loader du profil, sans recherche. Chaque fichier est vérifié par SHA-1 avant l'installation.",
     icon: Puzzle,
-    src: "/captures/02-mods.png",
+    src: "captures/02-mods.png",
     alt: "Onglet Mods d'Éclat Launcher montrant les mods les plus téléchargés sur Modrinth, dont Fabric API et Sodium.",
   },
   {
@@ -41,7 +42,7 @@ const shots: Shot[] = [
     title: "Mises à jour",
     text: "Un bandeau doré prévient quand une nouvelle version est prête. Tu confirmes, Éclat vérifie la signature du paquet, l'installe et redémarre.",
     icon: Sparkles,
-    src: "/captures/03-bandeau-mise-a-jour.png",
+    src: "captures/03-bandeau-mise-a-jour.png",
     alt: "Bandeau doré d'Éclat Launcher annonçant une mise à jour disponible au-dessus de la page d'accueil.",
   },
   {
@@ -50,7 +51,7 @@ const shots: Shot[] = [
     title: "Téléchargement animé",
     text: "Aperçu animé du téléchargement d'une mise à jour : progression, vérification de la signature puis installation, sans quitter le launcher.",
     icon: Download,
-    src: "/captures/04-telechargement-anime.gif",
+    src: "captures/04-telechargement-anime.gif",
     alt: "Aperçu animé du téléchargement d'une mise à jour dans Éclat Launcher, avec un anneau de progression doré.",
     portrait: true,
   },
@@ -154,7 +155,7 @@ export function Gallery() {
                     }
                   >
                     <img
-                      src={shot.src}
+                      src={asset(shot.src)}
                       alt={shot.alt}
                       {...(shot.portrait ? {} : { width: 1280, height: 860 })}
                       loading="lazy"

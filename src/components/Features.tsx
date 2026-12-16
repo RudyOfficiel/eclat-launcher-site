@@ -1,5 +1,6 @@
 import {
   Archive,
+  ChartColumn,
   Gauge,
   Layers3,
   Palette,
@@ -7,7 +8,9 @@ import {
   RefreshCw,
   Rocket,
   ShieldCheck,
+  Trophy,
   Users,
+  Zap,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -33,7 +36,17 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Rocket,
     title: "Lancement sans console",
-    text: "Le Java requis par la version est téléchargé automatiquement au premier lancement si besoin. Sous Windows, seule la fenêtre de Minecraft s'ouvre : aucun terminal visible.",
+    text: "Le Java requis par la version est téléchargé automatiquement au premier lancement si besoin. Sous Windows, seule la fenêtre de Minecraft s'ouvre\u00A0: aucun terminal visible.",
+  },
+  {
+    icon: ChartColumn,
+    title: "Statistiques locales",
+    text: "Temps de jeu total, parties terminées, série de jours, graphique sur 14 jours et historique des 10 dernières parties. Tout est enregistré sur ton PC, rien n'est envoyé sur Internet.",
+  },
+  {
+    icon: Trophy,
+    title: "Badges facultatifs",
+    text: "20 badges à débloquer : paliers de temps de jeu, séries de jours, marathon de 2 h, mods installés… Avec une célébration animée, et désactivables dans les paramètres.",
   },
   {
     icon: ShieldCheck,
@@ -54,6 +67,11 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
     icon: Gauge,
     title: "Matériel et optimisation",
     text: "CPU, RAM et disque réels, usage en direct, RAM de jeu recommandée et arguments G1. Aucun gain de FPS n'est promis.",
+  },
+  {
+    icon: Zap,
+    title: "Pages à la demande",
+    text: "Chaque onglet n'est chargé qu'à son premier affichage : le launcher démarre plus vite et reste fluide, même avec plusieurs profils.",
   },
   {
     icon: Palette,

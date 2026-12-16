@@ -7,6 +7,7 @@ import {
   Monitor,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { asset } from "../lib/asset";
 import { cn } from "../lib/cn";
 import { RELEASES_URL, REPO_URL, useRelease } from "../lib/release";
 import { ButtonLink, cardStyles } from "./ui";
@@ -76,7 +77,7 @@ export function Download() {
         <Reveal>
           <div className="relative isolate overflow-hidden rounded-[28px] border border-line-strong shadow-[var(--shadow-panel)]">
             <img
-              src="/backgrounds/hero.jpg"
+              src={asset("backgrounds/hero.jpg")}
               alt=""
               loading="lazy"
               className="hero-backdrop absolute inset-0 -z-20 h-full w-full object-cover object-center"

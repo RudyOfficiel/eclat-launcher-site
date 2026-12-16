@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Site officiel d'Éclat Launcher — launcher Minecraft Java Edition pour Windows",
+  "homepage": "https://rudyofficiel.github.io/eclat-launcher-site/",
   "license": "MIT",
   "type": "module",
   "scripts": {
