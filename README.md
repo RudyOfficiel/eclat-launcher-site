@@ -36,7 +36,7 @@ le stockage local du navigateur. Aucun compte, aucun cookie, aucun outil d'analy
 npm ci
 npm run dev      # serveur local sur http://localhost:3000
 npm run build    # vérification TypeScript + build de production dans dist/
-npm run preview  # prévisualiser le build
+npm run preview  # sert le build sur le port 3000 (arrête npm run dev d'abord)
 ```
 
 ## Structure
@@ -48,7 +48,8 @@ public/
   backgrounds/hero.jpg  image de fond
   captures/             captures réelles de l'application
 src/
-  components/           sections du site (Header, Hero, Features, Gallery, Download, Roadmap, Faq, Footer…)
+  components/           sections du site (Header, Hero, Stats, Features, Gallery, Download,
+                        Roadmap, Faq, Footer) et briques communes (Logo, icônes, ui, Reveal)
   hooks/useTheme.ts     thème sombre/clair persisté
   lib/release.tsx       lecture de la dernière Release GitHub (avec repli)
   lib/cn.ts             fusion des classes Tailwind
