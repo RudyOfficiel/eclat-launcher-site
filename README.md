@@ -40,6 +40,38 @@ et Inter.
 Le site est en thème sombre par défaut et propose un thème clair ; le choix est gardé dans
 le stockage local du navigateur. Aucun compte, aucun cookie, aucun outil d'analyse.
 
+## Statistiques privées
+
+Une page séparée, sans lien depuis le site et non référencée par les moteurs de recherche,
+affiche les statistiques de téléchargement du launcher :
+
+<https://rudyofficiel.github.io/eclat-launcher-site/statistiques.html>
+
+Elle lit directement l'API GitHub avec un jeton personnel, sans serveur ni secret dans le
+site. Seul le compte GitHub `RudyOfficiel` est accepté : sans jeton, ou avec le jeton d'un
+autre compte, la page n'affiche aucune donnée.
+
+Pour entrer, créer un jeton personnel à accès limité (fine-grained) sur GitHub :
+
+1. Ouvrir <https://github.com/settings/personal-access-tokens/new>.
+2. Accès aux dépôts : « Only select repositories », puis `RudyOfficiel/eclat-launcher`.
+3. Permissions du dépôt : **Contents → Read-only** (versions et téléchargements) et
+   **Administration → Read-only** (vues du dépôt sur 14 jours).
+4. Générer le jeton, le copier et le coller dans la page. Il reste dans le navigateur (onglet
+   courant, ou appareil si la case « Se souvenir sur cet appareil » est cochée) et n'est
+   envoyé qu'à `api.github.com`.
+
+Un jeton classique avec la seule portée `public_repo` fonctionne aussi. La page montre les
+téléchargements de l'installeur par version et au total, les téléchargements de la dernière
+version stable (nouvelles installations et mises à jour automatiques), les vérifications de
+mise à jour demandées à GitHub par les launchers installés, les vues du dépôt GitHub et les
+principales sources sur 14 jours. GitHub compte des téléchargements et des vues, pas des
+personnes uniques : une même personne qui réinstalle ou met à jour plusieurs fois compte
+plusieurs fois. Le launcher n'envoie aucune télémétrie ; ces chiffres viennent uniquement des
+fichiers téléchargés depuis GitHub. Au build, `statistiques.html` reçoit une politique de
+sécurité du contenu (CSP) qui limite les scripts au site et les connexions à
+`api.github.com` ; en développement, le serveur Vite n'applique pas cette politique.
+
 ## Développement
 
 ```bash
@@ -70,6 +102,7 @@ sur un domaine personnalisé.
 ```text
 .github/workflows/deploy.yml   build et publication sur GitHub Pages
 index.html              page HTML (métadonnées, thème initial)
+statistiques.html       page privée des statistiques (non liée depuis le site)
 public/
   brand/mark.svg        logo étoile
   backgrounds/hero.jpg  image de fond
@@ -77,6 +110,7 @@ public/
                         les anciennes images en cache)
   og-image-v0.8.2.png   image de partage 1200 × 630 de la version 0.8.2
   apple-touch-icon.png  icône 180 × 180 pour l'écran d'accueil mobile
+  theme-init.js         thème initial de la page des statistiques (script externe pour la CSP)
   404.html              page d'erreur autonome
   robots.txt            autorisation des moteurs de recherche
   sitemap.xml           plan du site
@@ -87,6 +121,8 @@ src/
   hooks/useTheme.ts     thème sombre/clair persisté
   lib/release.tsx       dernière Release publiée et notes des trois dernières (avec repli et
                         attente au clic)
+  lib/stats.ts          lecture des statistiques GitHub, calculs et stockage du jeton
+  stats/                page privée des statistiques (connexion par jeton, tableau de bord)
   lib/asset.ts          chemins des fichiers de public/ adaptés au sous-chemin
   lib/cn.ts             fusion des classes Tailwind
   styles/globals.css    thème, animations et variables CSS
