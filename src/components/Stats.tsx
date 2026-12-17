@@ -14,7 +14,7 @@ const stats = [
   {
     value: "0",
     label: "compte, 0 télémétrie",
-    text: "Tes profils et tes mondes restent sur ton PC",
+    text: "Tes versions, tes mondes et tes réglages restent sur ton PC",
   },
   {
     value: "100 %",

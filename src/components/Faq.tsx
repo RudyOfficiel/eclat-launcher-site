@@ -21,7 +21,7 @@ const faqs: FaqEntry[] = [
   {
     question: "Ai-je besoin d'un compte Microsoft ?",
     answer:
-      "Non. La version actuelle fonctionne en mode local : chaque profil a son propre pseudo hors ligne. La connexion Microsoft n'est pas encore disponible, donc les serveurs en ligne qui exigent une authentification Mojang refusent ces connexions. Tu peux en revanche rejoindre les serveurs Minecraft qui acceptent les joueurs avec une version crack de Minecraft.",
+      "Non. La version actuelle fonctionne en mode local : tu choisis ton pseudo hors ligne au premier démarrage. La connexion Microsoft n'est pas encore disponible, donc les serveurs en ligne qui exigent une authentification Mojang refusent ces connexions. Tu peux en revanche rejoindre les serveurs Minecraft qui acceptent les joueurs avec une version crack de Minecraft.",
   },
   {
     question: "Pourquoi Windows affiche-t-il « Éditeur inconnu » ?",
@@ -33,12 +33,13 @@ const faqs: FaqEntry[] = [
     answer: (
       <>
         Tout reste sur ton PC, dans{" "}
-        <code className={codeClass}>%APPDATA%\EclatLauncher</code> : profils,
-        instances de jeu, sauvegardes, journaux et fichiers partagés. Aucun
+        <code className={codeClass}>%APPDATA%\EclatLauncher</code> : réglages,
+        versions de jeu, sauvegardes, journaux et fichiers partagés. Aucun
         compte, aucun mot de passe, aucune publicité et aucune télémétrie. Les
         seules requêtes réseau servent à télécharger Minecraft, Java, les
-        loaders et les mods depuis Mojang, Modrinth, Fabric, Quilt, Forge,
-        NeoForge, et à vérifier les mises à jour sur GitHub.
+        loaders, les mods, les modpacks, les packs de textures et les shaders
+        depuis Mojang, Modrinth, Fabric, Quilt, Forge, NeoForge, et à vérifier
+        les mises à jour sur GitHub.
       </>
     ),
   },
@@ -51,6 +52,12 @@ const faqs: FaqEntry[] = [
     question: "Quelles versions de Minecraft sont prises en charge ?",
     answer:
       "Éclat affiche la liste réelle des versions Mojang, avec ou sans instantanés, et installe Vanilla, Fabric, Quilt, Forge ou NeoForge. Une seule version est testée en profondeur pour l'instant : la 26.4. Les versions anciennes à assets virtuels ne sont pas garanties.",
+  },
+  {
+    question:
+      "Puis-je installer des modpacks, des packs de textures et des shaders ?",
+    answer:
+      "Oui. Éclat cherche les contenus les plus téléchargés sur Modrinth pour ta version : les modpacks .mrpack sont vérifiés par SHA-1 avant l'installation, avec un seul modpack suivi par version. Les packs de textures et les shaders sont aussi vérifiés puis placés dans les dossiers de la version ; il faut Iris ou OptiFine pour utiliser les shaders en jeu.",
   },
   {
     question: "Sur quels ordinateurs fonctionne-t-il ?",

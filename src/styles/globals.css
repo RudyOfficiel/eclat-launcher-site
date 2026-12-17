@@ -373,11 +373,13 @@ section[id] {
 
 /* --- FAQ --- */
 
-.faq-item summary {
+.faq-item summary,
+.release-item summary {
   list-style: none;
 }
 
-.faq-item summary::-webkit-details-marker {
+.faq-item summary::-webkit-details-marker,
+.release-item summary::-webkit-details-marker {
   display: none;
 }
 

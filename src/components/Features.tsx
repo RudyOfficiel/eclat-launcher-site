@@ -1,16 +1,16 @@
 import {
   Archive,
   ChartColumn,
-  Gauge,
+  Images,
   Layers3,
+  PackageOpen,
   Palette,
   Puzzle,
   RefreshCw,
   Rocket,
   ShieldCheck,
   Trophy,
-  Users,
-  Zap,
+  UserRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -19,9 +19,9 @@ import { cardStyles } from "./ui";
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
-    icon: Users,
-    title: "Profils isolés",
-    text: "Chaque profil a son dossier, ses mods, ses options et son pseudo en jeu. Crée, modifie, duplique ou active un profil en un clic.",
+    icon: UserRound,
+    title: "Premier démarrage simple",
+    text: "Tu choisis ton pseudo (3 à 16 caractères) au premier lancement, puis ta version dans l'onglet Versions\u00A0: Vanilla, Fabric, Quilt, Forge ou NeoForge. Le pseudo se change à tout moment d'un clic sur le crayon.",
   },
   {
     icon: Layers3,
@@ -31,7 +31,17 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Puzzle,
     title: "Mods Modrinth intégrés",
-    text: "Les mods les plus téléchargés s'affichent sans recherche, pour la version et le loader du profil. Les dépendances requises sont installées et chaque fichier est vérifié.",
+    text: "Les mods les plus téléchargés s'affichent sans recherche, pour ta version et ton loader. Les dépendances requises sont installées et chaque fichier est vérifié.",
+  },
+  {
+    icon: PackageOpen,
+    title: "Modpacks Modrinth (.mrpack)",
+    text: "Les modpacks les plus téléchargés s'affichent pour ta version. Chaque fichier est vérifié par SHA-1, les overrides sont appliqués dans l'ordre et un seul modpack est suivi par version.",
+  },
+  {
+    icon: Images,
+    title: "Packs de textures et shaders",
+    text: "Les plus téléchargés sur Modrinth s'installent avec vérification SHA-1, sans loader requis. Pour les shaders en jeu, il faut Iris ou OptiFine.",
   },
   {
     icon: Rocket,
@@ -41,22 +51,22 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: ChartColumn,
     title: "Statistiques locales",
-    text: "Temps de jeu total, parties terminées, série de jours, graphique sur 14 jours et historique des 10 dernières parties. Tout est enregistré sur ton PC, rien n'est envoyé sur Internet.",
+    text: "Temps de jeu total, plus longue session, mods installés, mondes détectés, série actuelle avec flamme animée et série max, graphique sur 14 jours et historique des 10 dernières parties. Tout reste sur ton PC.",
   },
   {
     icon: Trophy,
     title: "Badges facultatifs",
-    text: "20 badges à débloquer : paliers de temps de jeu, séries de jours, marathon de 2 h, mods installés… Avec une célébration animée, et désactivables dans les paramètres.",
+    text: "20 badges à débloquer\u00A0: paliers de temps de jeu, séries de jours, marathon de 2 h, mods installés… Avec une célébration animée, et désactivables dans les paramètres.",
   },
   {
     icon: ShieldCheck,
     title: "Téléchargements vérifiés",
-    text: "Empreinte SHA-1 obligatoire pour les fichiers Mojang, Java, Forge, NeoForge et les mods. Reprise après coupure et fichiers déjà valides conservés.",
+    text: "Empreinte SHA-1 obligatoire pour Mojang, Java, Forge, NeoForge, mods, modpacks, packs de textures et shaders. Reprise après coupure et fichiers déjà valides conservés.",
   },
   {
     icon: Archive,
     title: "Sauvegardes complètes",
-    text: "Archive .zip de tes mondes, réglages, packs et captures. Restauration avec sauvegarde de sécurité, export et import de tous tes profils.",
+    text: "Archive .zip de tes mondes, réglages, packs de ressources, shaders et captures. Restauration avec sauvegarde de sécurité, export et import de tes réglages et sauvegardes.",
   },
   {
     icon: RefreshCw,
@@ -64,19 +74,9 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
     text: "Éclat vérifie les mises à jour au démarrage, te demande confirmation, contrôle la signature du paquet puis redémarre tout seul.",
   },
   {
-    icon: Gauge,
-    title: "Matériel et optimisation",
-    text: "CPU, RAM et disque réels, usage en direct, RAM de jeu recommandée et arguments G1. Aucun gain de FPS n'est promis.",
-  },
-  {
-    icon: Zap,
-    title: "Pages à la demande",
-    text: "Chaque onglet n'est chargé qu'à son premier affichage\u00A0: le bundle initial reste léger et le launcher reste fluide.",
-  },
-  {
     icon: Palette,
     title: "À ton image",
-    text: "Thème sombre par défaut, thème clair, couleur d'accent, animations légères et petits sons synthétisés désactivables.",
+    text: "Thème sombre par défaut, thème clair, couleur d'accent, animations légères, pages chargées à la demande et petits sons synthétisés désactivables.",
   },
 ];
 
@@ -90,7 +90,7 @@ export function Features() {
             Tout ce qu'il faut pour jouer, sans détour.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            Installe, choisis ton profil et joue : Éclat s'occupe des
+            Installe, choisis ta version et joue : Éclat s'occupe des
             téléchargements, de Java, des loaders et des vérifications. Rien
             d'inutile, rien d'inventé.
           </p>

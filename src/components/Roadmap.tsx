@@ -46,10 +46,10 @@ const limits: Limit[] = [
   },
   {
     icon: Boxes,
-    title: "Modpacks, shaders et packs de ressources",
-    badge: "Pas encore géré",
+    title: "Modpacks et shaders",
+    badge: "Limites connues",
     tone: "outline",
-    text: "La page Mods installe les mods seuls. Les modpacks, shaders et packs de ressources ne sont pas encore pris en charge.",
+    text: "Un seul modpack est suivi par version ; les fichiers que tu modifies sont conservés si tu supprimes le modpack. Les shaders s'installent depuis Modrinth, mais il faut Iris ou OptiFine pour les utiliser en jeu.",
   },
   {
     icon: Languages,
@@ -84,7 +84,7 @@ export function Roadmap() {
           <Reveal>
             <p className="kicker">Transparence</p>
             <h2 className="text-balance mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-              Ce qui n'est pas encore là.
+              Ce qui manque encore.
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">
               Éclat Launcher avance étape par étape et ne promet que ce qu'il

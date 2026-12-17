@@ -10,6 +10,7 @@ import { ButtonLink } from "./ui";
 const navLinks = [
   { href: "#fonctionnalites", label: "Fonctionnalités" },
   { href: "#apercu", label: "Aperçu" },
+  { href: "#nouveautes", label: "Nouveautés" },
   { href: "#telecharger", label: "Télécharger" },
   { href: "#faq", label: "FAQ" },
 ];

@@ -17,6 +17,15 @@ interface ReleaseInfo {
   sizeLabel: string;
 }
 
+export interface ReleaseNotes {
+  version: string;
+  publishedAt: string;
+  url: string;
+  notes: string;
+}
+
+export type RecentStatus = "loading" | "ready" | "error";
+
 export const REPO_URL = "https://github.com/RudyOfficiel/eclat-launcher";
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
@@ -35,6 +44,7 @@ const FALLBACK_RELEASE: ReleaseInfo = {
 
 const RELEASES_API =
   "https://api.github.com/repos/RudyOfficiel/eclat-launcher/releases?per_page=10";
+const RECENT_LIMIT = 3;
 
 function formatSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return FALLBACK_RELEASE.sizeLabel;
@@ -56,6 +66,8 @@ interface GithubRelease {
   published_at?: unknown;
   created_at?: unknown;
   assets?: unknown;
+  body?: unknown;
+  html_url?: unknown;
 }
 
 function pickInstaller(assets: GithubAsset[]) {
@@ -82,18 +94,23 @@ function pickInstaller(assets: GithubAsset[]) {
   };
 }
 
+interface ReleaseCandidate {
+  record: GithubRelease;
+  time: number;
+}
+
 /**
- * Choisit la release publiée la plus récente (brouillons exclus) qui contient
- * un installeur Windows. Les préversions publiées sont acceptées.
+ * Releases publiées (brouillons exclus, préversions publiées incluses), de la
+ * plus récente à la plus ancienne.
  */
-function parseLatestRelease(data: unknown): ReleaseInfo | null {
+function getReleaseCandidates(data: unknown): ReleaseCandidate[] {
   const records: GithubRelease[] = Array.isArray(data)
     ? (data as GithubRelease[])
     : data && typeof data === "object"
       ? [data as GithubRelease]
       : [];
 
-  const candidates = records
+  return records
     .filter((record) => record.draft !== true)
     .map((record) => {
       const raw =
@@ -106,7 +123,11 @@ function parseLatestRelease(data: unknown): ReleaseInfo | null {
     })
     .filter((candidate) => Number.isFinite(candidate.time))
     .sort((a, b) => b.time - a.time);
+}
 
+function parseLatestRelease(
+  candidates: ReleaseCandidate[],
+): ReleaseInfo | null {
   for (const { record } of candidates) {
     const tag = typeof record.tag_name === "string" ? record.tag_name : "";
     const version = tag.replace(/^v/i, "");
@@ -129,21 +150,77 @@ function parseLatestRelease(data: unknown): ReleaseInfo | null {
   return null;
 }
 
+/**
+ * Les notes d'une release reprennent parfois celles des versions précédentes.
+ * On garde les sections de la version publiée et on s'arrête au prochain titre
+ * de niveau 2 qui annonce une autre version.
+ */
+function extractOwnNotes(body: string, version: string): string {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const start = lines.findIndex((line) => /^##\s+/.test(line));
+  if (start === -1) return body.trim();
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const heading = /^##\s+(.*)$/.exec(lines[index]);
+    if (!heading) continue;
+    const otherVersion = /\bv?(\d+\.\d+(?:\.\d+)?)\b/i.exec(heading[1])?.[1];
+    if (otherVersion && otherVersion !== version) {
+      end = index;
+      break;
+    }
+  }
+  return lines.slice(start, end).join("\n").trim();
+}
+
+function parseRecentReleases(
+  candidates: ReleaseCandidate[],
+): ReleaseNotes[] {
+  const notes: ReleaseNotes[] = [];
+  for (const { record, time } of candidates) {
+    const tag = typeof record.tag_name === "string" ? record.tag_name : "";
+    const version = tag.replace(/^v/i, "");
+    if (!version) continue;
+    const body = typeof record.body === "string" ? record.body : "";
+    const ownNotes = extractOwnNotes(body, version);
+    if (!ownNotes) continue;
+    notes.push({
+      version,
+      publishedAt:
+        typeof record.published_at === "string"
+          ? record.published_at
+          : new Date(time).toISOString(),
+      url:
+        typeof record.html_url === "string"
+          ? record.html_url
+          : `${REPO_URL}/releases/tag/${tag}`,
+      notes: ownNotes,
+    });
+    if (notes.length >= RECENT_LIMIT) break;
+  }
+  return notes;
+}
+
 interface ReleaseContextValue {
   release: ReleaseInfo;
   resolved: boolean;
   resolveLatest: () => Promise<ReleaseInfo>;
+  recentReleases: ReleaseNotes[];
+  recentStatus: RecentStatus;
 }
 
 const ReleaseContext = createContext<ReleaseContextValue>({
   release: FALLBACK_RELEASE,
   resolved: false,
   resolveLatest: () => Promise.resolve(FALLBACK_RELEASE),
+  recentReleases: [],
+  recentStatus: "loading",
 });
 
 export function ReleaseProvider({ children }: { children: ReactNode }) {
   const [release, setRelease] = useState<ReleaseInfo>(FALLBACK_RELEASE);
   const [resolved, setResolved] = useState(false);
+  const [recentReleases, setRecentReleases] = useState<ReleaseNotes[]>([]);
+  const [recentStatus, setRecentStatus] = useState<RecentStatus>("loading");
   const releaseRef = useRef<ReleaseInfo>(FALLBACK_RELEASE);
   const resolvedRef = useRef(false);
   const pendingRef = useRef<Promise<ReleaseInfo> | null>(null);
@@ -162,7 +239,18 @@ export function ReleaseProvider({ children }: { children: ReactNode }) {
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((data: unknown) => {
-        const latest = parseLatestRelease(data);
+        const candidates = getReleaseCandidates(data);
+        const recent = parseRecentReleases(candidates);
+        if (recent.length > 0) {
+          setRecentReleases(recent);
+          setRecentStatus("ready");
+        } else {
+          setRecentStatus((current) =>
+            current === "ready" ? current : "error",
+          );
+        }
+
+        const latest = parseLatestRelease(candidates);
         if (latest) {
           releaseRef.current = latest;
           resolvedRef.current = true;
@@ -172,7 +260,12 @@ export function ReleaseProvider({ children }: { children: ReactNode }) {
         }
         return releaseRef.current;
       })
-      .catch(() => releaseRef.current)
+      .catch(() => {
+        setRecentStatus((current) =>
+          current === "ready" ? current : "error",
+        );
+        return releaseRef.current;
+      })
       .finally(() => {
         window.clearTimeout(timer);
         pendingRef.current = null;
@@ -187,8 +280,14 @@ export function ReleaseProvider({ children }: { children: ReactNode }) {
   }, [resolveLatest]);
 
   const value = useMemo(
-    () => ({ release, resolved, resolveLatest }),
-    [release, resolved, resolveLatest],
+    () => ({
+      release,
+      resolved,
+      resolveLatest,
+      recentReleases,
+      recentStatus,
+    }),
+    [release, resolved, resolveLatest, recentReleases, recentStatus],
   );
 
   return (
@@ -200,6 +299,14 @@ export function ReleaseProvider({ children }: { children: ReactNode }) {
 
 export function useRelease(): ReleaseInfo {
   return useContext(ReleaseContext).release;
+}
+
+export function useRecentReleases(): {
+  releases: ReleaseNotes[];
+  status: RecentStatus;
+} {
+  const { recentReleases, recentStatus } = useContext(ReleaseContext);
+  return { releases: recentReleases, status: recentStatus };
 }
 
 /**

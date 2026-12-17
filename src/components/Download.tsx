@@ -24,7 +24,7 @@ const steps = [
     text: "Il s'installe pour ton compte, sans droits administrateur, avec des pages en français.",
   },
   {
-    title: "Crée ton profil et clique sur JOUER",
+    title: "Choisis ta version et clique sur JOUER",
     text: "Éclat lance le jeu. S'il manque la version ou le loader, il propose de l'installer d'abord, avec vérification de chaque fichier.",
   },
 ];

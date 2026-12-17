@@ -17,12 +17,15 @@ et Inter.
 
 ## Contenu du site
 
-- **Accueil** : présentation, capture réelle de l'application et bouton de téléchargement.
-- **Fonctionnalités** : profils isolés, cinq moteurs de jeu, mods Modrinth, statistiques
-  locales, badges, sauvegardes, mises à jour signées, téléchargements vérifiés, matériel,
-  apparence.
-- **Aperçu** : galerie à onglets avec les captures réelles de l'application, utilisable à
+- **Accueil** : présentation, capture de l'application et bouton de téléchargement.
+- **Fonctionnalités** : premier démarrage avec pseudo, cinq moteurs de jeu, mods, modpacks
+  et packs de textures et shaders Modrinth, statistiques locales, badges, sauvegardes,
+  mises à jour signées, téléchargements vérifiés, apparence.
+- **Aperçu** : galerie à onglets avec huit captures de l'application (accueil, En jeu,
+  mods, modpacks, packs de textures, shaders, mises à jour, téléchargement), utilisable à
   la souris et aux flèches du clavier.
+- **Nouveautés** : lit les notes des trois dernières Releases publiées sur GitHub et les
+  affiche en titres et listes simples ; la dernière version est ouverte par défaut.
 - **Télécharger** : lit la dernière Release publiée sur GitHub (liste des Releases,
   brouillons exclus, préversions publiées incluses) et affiche la version, la taille et le
   lien de l'installeur. Si l'API n'a pas encore répondu au clic, le bouton attend la
@@ -31,6 +34,8 @@ et Inter.
   SmartScreen.
 - **Transparence** : les limites réelles du projet, reprises du README de l'application.
 - **FAQ** et pied de page avec les liens GitHub, la licence MIT et la mention Mojang.
+- **Référencement et partage** : `robots.txt`, `sitemap.xml`, icône Apple, données
+  structurées du logiciel et page 404 autonome.
 
 Le site est en thème sombre par défaut et propose un thème clair ; le choix est gardé dans
 le stockage local du navigateur. Aucun compte, aucun cookie, aucun outil d'analyse.
@@ -55,7 +60,8 @@ sous-chemin ou sur un domaine personnalisé.
 
 Dans les paramètres GitHub du dépôt, la source de GitHub Pages doit être réglée sur
 **GitHub Actions** (déjà fait pour ce dépôt). Les balises `canonical`, `og:url`,
-`og:image` et `twitter:image` de `index.html` pointent en absolu vers
+`og:image` et `twitter:image` de `index.html`, les données structurées JSON-LD,
+`public/robots.txt`, `public/sitemap.xml` et `public/404.html` pointent en absolu vers
 `https://rudyofficiel.github.io/eclat-launcher-site/` : à mettre à jour si le site passe
 sur un domaine personnalisé.
 
@@ -67,13 +73,19 @@ index.html              page HTML (métadonnées, thème initial)
 public/
   brand/mark.svg        logo étoile
   backgrounds/hero.jpg  image de fond
-  captures/             captures réelles de l'application
+  captures/             captures de l'application
   og-image.png          image de partage 1200 × 630
+  apple-touch-icon.png  icône 180 × 180 pour l'écran d'accueil mobile
+  404.html              page d'erreur autonome
+  robots.txt            autorisation des moteurs de recherche
+  sitemap.xml           plan du site
 src/
-  components/           sections du site (Header, Hero, Stats, Features, Gallery, Download,
-                        Roadmap, Faq, Footer) et briques communes (Logo, icônes, ui, Reveal)
+  components/           sections du site (Header, Hero, Stats, Features, Gallery, ReleaseNotes,
+                        Download, Roadmap, Faq, Footer) et briques communes (Logo, icônes,
+                        ui, Reveal)
   hooks/useTheme.ts     thème sombre/clair persisté
-  lib/release.tsx       dernière Release publiée sur GitHub (avec repli et attente au clic)
+  lib/release.tsx       dernière Release publiée et notes des trois dernières (avec repli et
+                        attente au clic)
   lib/asset.ts          chemins des fichiers de public/ adaptés au sous-chemin
   lib/cn.ts             fusion des classes Tailwind
   styles/globals.css    thème, animations et variables CSS

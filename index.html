@@ -7,7 +7,7 @@
     <title>Éclat Launcher — Launcher Minecraft Java Edition pour Windows</title>
     <meta
       name="description"
-      content="Éclat Launcher installe et lance Minecraft Java Edition sur Windows 10 et 11 : profils isolés, Fabric, Quilt, Forge, NeoForge, mods Modrinth, sauvegardes et mises à jour signées. Gratuit, open source, sans compte."
+      content="Éclat Launcher installe et lance Minecraft Java Edition sur Windows 10 et 11 : Vanilla, Fabric, Quilt, Forge et NeoForge, mods, modpacks, packs de textures et shaders Modrinth, sauvegardes et mises à jour signées. Gratuit, open source, sans compte."
     />
     <link rel="canonical" href="https://rudyofficiel.github.io/eclat-launcher-site/" />
     <meta property="og:type" content="website" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Éclat Launcher — Votre prochain monde commence ici." />
     <meta
       property="og:description"
-      content="Le launcher Minecraft Java Edition pour Windows : profils isolés, téléchargements vérifiés, mods Modrinth et mises à jour signées. Gratuit et open source."
+      content="Le launcher Minecraft Java Edition pour Windows : cinq moteurs de jeu, mods, modpacks, packs de textures et shaders Modrinth, sauvegardes et mises à jour signées. Gratuit et open source."
     />
     <meta
       property="og:image"
@@ -34,7 +34,7 @@
     <meta name="twitter:title" content="Éclat Launcher — Votre prochain monde commence ici." />
     <meta
       name="twitter:description"
-      content="Le launcher Minecraft Java Edition pour Windows : profils isolés, téléchargements vérifiés, mods Modrinth et mises à jour signées. Gratuit et open source."
+      content="Le launcher Minecraft Java Edition pour Windows : cinq moteurs de jeu, mods, modpacks, packs de textures et shaders Modrinth, sauvegardes et mises à jour signées. Gratuit et open source."
     />
     <meta
       name="twitter:image"
@@ -45,7 +45,36 @@
       content="Éclat Launcher — Votre prochain monde commence ici. Launcher Minecraft Java Edition pour Windows."
     />
     <link rel="icon" type="image/svg+xml" href="./brand/mark.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="preload" as="image" href="./backgrounds/hero.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Éclat Launcher",
+        "description": "Launcher Minecraft Java Edition pour Windows 10 et 11 : Vanilla, Fabric, Quilt, Forge et NeoForge, mods, modpacks, packs de textures et shaders Modrinth, sauvegardes et mises à jour signées.",
+        "url": "https://rudyofficiel.github.io/eclat-launcher-site/",
+        "image": "https://rudyofficiel.github.io/eclat-launcher-site/og-image.png",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareRequirements": "Windows 10 (1803 ou plus récent) ou Windows 11, 64 bits, Microsoft Edge WebView2",
+        "inLanguage": "fr-FR",
+        "license": "https://github.com/RudyOfficiel/eclat-launcher/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "downloadUrl": "https://github.com/RudyOfficiel/eclat-launcher/releases/latest",
+        "author": {
+          "@type": "Person",
+          "name": "RudyOfficiel",
+          "url": "https://github.com/RudyOfficiel"
+        },
+        "sameAs": ["https://github.com/RudyOfficiel/eclat-launcher"]
+      }
+    </script>
     <script>
       // Doit rester synchronisé avec STORAGE_KEY dans src/hooks/useTheme.ts.
       try {

@@ -75,8 +75,9 @@ export function Hero() {
 
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
             Éclat Launcher installe et lance Minecraft Java Edition sur Windows
-            10 et 11. Profils isolés, téléchargements vérifiés, Java
-            automatique, mods Modrinth et sauvegardes : tout y est, en français.
+            10 et 11. Cinq moteurs de jeu, téléchargements vérifiés, Java
+            automatique, mods, modpacks, packs de textures et shaders Modrinth,
+            sauvegardes : tout y est, en français.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -137,8 +138,8 @@ export function Hero() {
               <img
                 src={asset("captures/01-accueil.png")}
                 width={1280}
-                height={860}
-                alt="La page d'accueil d'Éclat Launcher : profil actif, bouton JOUER et démarrage en 5 étapes."
+                height={900}
+                alt="La page d'accueil d'Éclat Launcher : pseudo du joueur, version 26.4 avec Fabric, bouton JOUER et étapes de lancement."
                 decoding="async"
                 className="h-auto w-full"
               />

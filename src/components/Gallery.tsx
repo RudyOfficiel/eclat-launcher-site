@@ -1,5 +1,14 @@
 import { useState, type KeyboardEvent } from "react";
-import { Download, Home, Puzzle, Sparkles } from "lucide-react";
+import {
+  Download,
+  Gamepad2,
+  Home,
+  Images,
+  PackageOpen,
+  Puzzle,
+  Sparkles,
+  Sun,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { asset } from "../lib/asset";
 import { cn } from "../lib/cn";
@@ -24,21 +33,65 @@ const shots: Shot[] = [
     id: "accueil",
     tab: "Accueil",
     title: "Accueil",
-    text: "Profil actif, état de la version et lancement en 5 étapes réelles. Le bouton JOUER lance le jeu ; s'il manque la version ou le loader, il propose de l'installer d'abord.",
+    text: "Pseudo du joueur, version sélectionnée (26.4 avec Fabric), bouton JOUER et progression en 4 étapes. S'il manque la version ou le loader, Éclat propose de l'installer d'abord.",
     icon: Home,
     src: "captures/01-accueil.png",
-    alt: "Page d'accueil d'Éclat Launcher avec le profil actif, le bouton JOUER et le démarrage en 5 étapes.",
+    alt: "Page d'accueil d'Éclat Launcher : pseudo du joueur, version 26.4 avec Fabric, bouton JOUER et étapes de lancement.",
     width: 1280,
-    height: 860,
+    height: 900,
+  },
+  {
+    id: "en-jeu",
+    tab: "En jeu",
+    title: "En jeu",
+    text: "Dès que Minecraft est lancé, l'accueil passe au vert avec le badge « En jeu » et le bouton « Arrêter le jeu ».",
+    icon: Gamepad2,
+    src: "captures/08-accueil-en-jeu.png",
+    alt: "Page d'accueil d'Éclat Launcher en état En jeu : progression terminée en vert et bouton Arrêter le jeu.",
+    width: 1280,
+    height: 900,
   },
   {
     id: "mods",
     tab: "Mods",
     title: "Mods",
-    text: "Les mods les plus téléchargés sur Modrinth pour la version et le loader du profil, sans recherche. Chaque fichier est vérifié par SHA-1 avant l'installation.",
+    text: "Les mods les plus téléchargés sur Modrinth pour ta version et ton loader, sans recherche. Chaque fichier est vérifié par SHA-1 et les dépendances requises sont installées.",
     icon: Puzzle,
     src: "captures/02-mods.png",
     alt: "Onglet Mods d'Éclat Launcher montrant les mods les plus téléchargés sur Modrinth, dont Fabric API et Sodium.",
+    width: 1280,
+    height: 900,
+  },
+  {
+    id: "modpacks",
+    tab: "Modpacks",
+    title: "Modpacks",
+    text: "Les modpacks .mrpack les plus téléchargés sur Modrinth, filtrés pour ta version et ton loader. Le fichier et chaque élément déclaré sont vérifiés par SHA-1 avant l'installation.",
+    icon: PackageOpen,
+    src: "captures/07-modpacks.png",
+    alt: "Onglet Modpacks d'Éclat Launcher montrant les modpacks .mrpack les plus téléchargés sur Modrinth, dont Fabulously Optimized.",
+    width: 1280,
+    height: 900,
+  },
+  {
+    id: "packs-de-textures",
+    tab: "Packs de textures",
+    title: "Packs de textures",
+    text: "Les packs de textures les plus téléchargés sur Modrinth pour ta version, vérifiés par SHA-1 et placés dans le dossier resourcepacks. Aucun loader n'est requis.",
+    icon: Images,
+    src: "captures/05-packs-de-textures.png",
+    alt: "Onglet Packs de textures d'Éclat Launcher montrant les packs les plus téléchargés sur Modrinth, dont Fresh Animations.",
+    width: 1280,
+    height: 900,
+  },
+  {
+    id: "shaders",
+    tab: "Shaders",
+    title: "Shaders",
+    text: "Les shaders les plus téléchargés sur Modrinth, vérifiés par SHA-1 et placés dans le dossier shaderpacks. Il faut Iris ou OptiFine pour les activer en jeu.",
+    icon: Sun,
+    src: "captures/06-shaders.png",
+    alt: "Onglet Shaders d'Éclat Launcher montrant les shaders les plus téléchargés sur Modrinth, dont Complementary Shaders.",
     width: 1280,
     height: 900,
   },
@@ -62,7 +115,7 @@ const shots: Shot[] = [
     src: "captures/04-telechargement-anime.gif",
     alt: "Aperçu animé du téléchargement d'une mise à jour dans Éclat Launcher, avec un anneau de progression doré.",
     width: 450,
-    height: 525,
+    height: 541,
     portrait: true,
   },
 ];
@@ -101,13 +154,14 @@ export function Gallery() {
               Un launcher qui a de l'allure.
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              Captures réelles de l'application : thème sombre, accent ambre et
-              typographie soignée, jusqu'aux écrans de mods et de mise à jour.
+              Captures de l'application : accueil, partie en cours, mods,
+              modpacks, packs de textures, shaders, mises à jour et
+              téléchargement.
             </p>
           </div>
           <p className="hidden shrink-0 items-center gap-2 text-[12px] text-subtle md:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            4 aperçus de l'application
+            {shots.length} aperçus de l'application
           </p>
         </Reveal>
 

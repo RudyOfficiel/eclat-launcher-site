@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { Stats } from "./components/Stats";
 import { Features } from "./components/Features";
 import { Gallery } from "./components/Gallery";
+import { ReleaseNotes } from "./components/ReleaseNotes";
 import { Download } from "./components/Download";
 import { Roadmap } from "./components/Roadmap";
 import { Faq } from "./components/Faq";
@@ -25,6 +26,7 @@ export default function App() {
           <Stats />
           <Features />
           <Gallery />
+          <ReleaseNotes />
           <Download />
           <Roadmap />
           <Faq />

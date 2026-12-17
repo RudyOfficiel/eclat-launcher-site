@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rudyofficiel.github.io/eclat-launcher-site/sitemap.xml
