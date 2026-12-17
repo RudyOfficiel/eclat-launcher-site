@@ -1,8 +1,12 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
+  useRef,
   useState,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 
@@ -18,16 +22,19 @@ export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 
 /**
- * Dernière version publiée connue au moment de la rédaction du site. Le site
- * lit ensuite la dernière Release GitHub pour rester à jour tout seul.
+ * Dernière release publiée connue au moment de la rédaction du site. Le site
+ * lit ensuite la liste des Releases GitHub pour rester à jour tout seul.
  */
 const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "0.5.0",
-  fileName: "Eclat.Launcher_0.5.0_x64-setup.exe",
+  version: "0.8.2",
+  fileName: "Eclat.Launcher_0.8.2_x64-setup.exe",
   downloadUrl:
-    "https://github.com/RudyOfficiel/eclat-launcher/releases/download/v0.5.0/Eclat.Launcher_0.5.0_x64-setup.exe",
-  sizeLabel: "6,3 Mo",
+    "https://github.com/RudyOfficiel/eclat-launcher/releases/download/v0.8.2/Eclat.Launcher_0.8.2_x64-setup.exe",
+  sizeLabel: "6,5 Mo",
 };
+
+const RELEASES_API =
+  "https://api.github.com/repos/RudyOfficiel/eclat-launcher/releases?per_page=10";
 
 function formatSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return FALLBACK_RELEASE.sizeLabel;
@@ -45,80 +52,187 @@ interface GithubAsset {
 
 interface GithubRelease {
   tag_name?: unknown;
+  draft?: unknown;
+  published_at?: unknown;
+  created_at?: unknown;
   assets?: unknown;
 }
 
-const ReleaseContext = createContext<ReleaseInfo>(FALLBACK_RELEASE);
+function pickInstaller(assets: GithubAsset[]) {
+  const installers = assets.filter(
+    (
+      asset,
+    ): asset is {
+      name: string;
+      browser_download_url: string;
+      size?: unknown;
+    } =>
+      typeof asset.name === "string" &&
+      /\.exe$/i.test(asset.name) &&
+      typeof asset.browser_download_url === "string",
+  );
+  const installer =
+    installers.find((asset) => /setup\.exe$/i.test(asset.name)) ??
+    installers[0];
+  if (!installer) return null;
+  return {
+    name: installer.name,
+    url: installer.browser_download_url,
+    size: typeof installer.size === "number" ? installer.size : undefined,
+  };
+}
+
+/**
+ * Choisit la release publiée la plus récente (brouillons exclus) qui contient
+ * un installeur Windows. Les préversions publiées sont acceptées.
+ */
+function parseLatestRelease(data: unknown): ReleaseInfo | null {
+  const records: GithubRelease[] = Array.isArray(data)
+    ? (data as GithubRelease[])
+    : data && typeof data === "object"
+      ? [data as GithubRelease]
+      : [];
+
+  const candidates = records
+    .filter((record) => record.draft !== true)
+    .map((record) => {
+      const raw =
+        typeof record.published_at === "string"
+          ? record.published_at
+          : typeof record.created_at === "string"
+            ? record.created_at
+            : "";
+      return { record, time: Date.parse(raw) };
+    })
+    .filter((candidate) => Number.isFinite(candidate.time))
+    .sort((a, b) => b.time - a.time);
+
+  for (const { record } of candidates) {
+    const tag = typeof record.tag_name === "string" ? record.tag_name : "";
+    const version = tag.replace(/^v/i, "");
+    if (!version) continue;
+    const assets = Array.isArray(record.assets)
+      ? (record.assets as GithubAsset[])
+      : [];
+    const installer = pickInstaller(assets);
+    if (!installer) continue;
+    return {
+      version,
+      fileName: installer.name,
+      downloadUrl: installer.url,
+      sizeLabel:
+        installer.size !== undefined
+          ? formatSize(installer.size)
+          : FALLBACK_RELEASE.sizeLabel,
+    };
+  }
+  return null;
+}
+
+interface ReleaseContextValue {
+  release: ReleaseInfo;
+  resolved: boolean;
+  resolveLatest: () => Promise<ReleaseInfo>;
+}
+
+const ReleaseContext = createContext<ReleaseContextValue>({
+  release: FALLBACK_RELEASE,
+  resolved: false,
+  resolveLatest: () => Promise.resolve(FALLBACK_RELEASE),
+});
 
 export function ReleaseProvider({ children }: { children: ReactNode }) {
   const [release, setRelease] = useState<ReleaseInfo>(FALLBACK_RELEASE);
+  const [resolved, setResolved] = useState(false);
+  const releaseRef = useRef<ReleaseInfo>(FALLBACK_RELEASE);
+  const resolvedRef = useRef(false);
+  const pendingRef = useRef<Promise<ReleaseInfo> | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  const resolveLatest = useCallback((): Promise<ReleaseInfo> => {
+    if (resolvedRef.current) return Promise.resolve(releaseRef.current);
+    if (pendingRef.current) return pendingRef.current;
+
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 8000);
+    const timer = window.setTimeout(() => controller.abort(), 6000);
 
-    fetch(
-      "https://api.github.com/repos/RudyOfficiel/eclat-launcher/releases/latest",
-      {
-        headers: { Accept: "application/vnd.github+json" },
-        signal: controller.signal,
-      },
-    )
+    const request = fetch(RELEASES_API, {
+      headers: { Accept: "application/vnd.github+json" },
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then((response) => (response.ok ? response.json() : null))
       .then((data: unknown) => {
-        if (cancelled || !data || typeof data !== "object") return;
-        const record = data as GithubRelease;
-        const tag = typeof record.tag_name === "string" ? record.tag_name : "";
-        const version = tag.replace(/^v/i, "");
-        if (!version) return;
-
-        const assets: GithubAsset[] = Array.isArray(record.assets)
-          ? (record.assets as GithubAsset[])
-          : [];
-        const installer = assets.find(
-          (asset) =>
-            typeof asset.name === "string" &&
-            /\.exe$/i.test(asset.name) &&
-            typeof asset.browser_download_url === "string",
-        );
-        if (
-          !installer ||
-          typeof installer.name !== "string" ||
-          typeof installer.browser_download_url !== "string"
-        ) {
-          return;
+        const latest = parseLatestRelease(data);
+        if (latest) {
+          releaseRef.current = latest;
+          resolvedRef.current = true;
+          setRelease(latest);
+          setResolved(true);
+          return latest;
         }
-
-        setRelease({
-          version,
-          fileName: installer.name,
-          downloadUrl: installer.browser_download_url,
-          sizeLabel:
-            typeof installer.size === "number"
-              ? formatSize(installer.size)
-              : FALLBACK_RELEASE.sizeLabel,
-        });
+        return releaseRef.current;
       })
-      .catch(() => {
-        // Hors ligne ou limite d'API atteinte : la version de repli reste affichée.
-      })
-      .finally(() => window.clearTimeout(timer));
+      .catch(() => releaseRef.current)
+      .finally(() => {
+        window.clearTimeout(timer);
+        pendingRef.current = null;
+      });
 
-    return () => {
-      cancelled = true;
-      controller.abort();
-      window.clearTimeout(timer);
-    };
+    pendingRef.current = request;
+    return request;
   }, []);
 
+  useEffect(() => {
+    void resolveLatest();
+  }, [resolveLatest]);
+
+  const value = useMemo(
+    () => ({ release, resolved, resolveLatest }),
+    [release, resolved, resolveLatest],
+  );
+
   return (
-    <ReleaseContext.Provider value={release}>
+    <ReleaseContext.Provider value={value}>
       {children}
     </ReleaseContext.Provider>
   );
 }
 
 export function useRelease(): ReleaseInfo {
-  return useContext(ReleaseContext);
+  return useContext(ReleaseContext).release;
+}
+
+/**
+ * Lien du bouton de téléchargement. Tant que la dernière release n'est pas
+ * confirmée, le clic attend la réponse de GitHub puis ouvre le fichier le plus
+ * récent au lieu de partir sur l'ancienne version de secours.
+ */
+export function useLatestDownload() {
+  const { release, resolved, resolveLatest } = useContext(ReleaseContext);
+  const [pending, setPending] = useState(false);
+
+  const onClick = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      if (resolved || pending) return;
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setPending(true);
+      void resolveLatest()
+        .then((latest) => {
+          window.location.assign(latest.downloadUrl);
+        })
+        .finally(() => setPending(false));
+    },
+    [pending, resolved, resolveLatest],
+  );
+
+  return { release, href: release.downloadUrl, onClick, pending };
 }

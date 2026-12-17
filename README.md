@@ -23,8 +23,10 @@ et Inter.
   apparence.
 - **Aperçu** : galerie à onglets avec les captures réelles de l'application, utilisable à
   la souris et aux flèches du clavier.
-- **Télécharger** : lit la dernière Release GitHub de l'application et affiche la version,
-  la taille et le lien de l'installeur. En cas d'échec réseau, la version de repli (v0.5.0)
+- **Télécharger** : lit la dernière Release publiée sur GitHub (liste des Releases,
+  brouillons exclus, préversions publiées incluses) et affiche la version, la taille et le
+  lien de l'installeur. Si l'API n'a pas encore répondu au clic, le bouton attend la
+  réponse avant d'ouvrir le fichier. En cas d'échec réseau, la version de repli (v0.8.2)
   reste affichée. La section rappelle aussi la configuration requise et l'avertissement
   SmartScreen.
 - **Transparence** : les limites réelles du projet, reprises du README de l'application.
@@ -71,7 +73,7 @@ src/
   components/           sections du site (Header, Hero, Stats, Features, Gallery, Download,
                         Roadmap, Faq, Footer) et briques communes (Logo, icônes, ui, Reveal)
   hooks/useTheme.ts     thème sombre/clair persisté
-  lib/release.tsx       lecture de la dernière Release GitHub (avec repli)
+  lib/release.tsx       dernière Release publiée sur GitHub (avec repli et attente au clic)
   lib/asset.ts          chemins des fichiers de public/ adaptés au sous-chemin
   lib/cn.ts             fusion des classes Tailwind
   styles/globals.css    thème, animations et variables CSS

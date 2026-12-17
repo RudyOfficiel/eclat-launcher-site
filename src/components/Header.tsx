@@ -44,7 +44,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
         scrolled || menuOpen
           ? "border-line bg-bg/95 shadow-[0_18px_50px_-34px_rgba(0,0,0,0.9)]"
           : "border-transparent bg-bg/60",

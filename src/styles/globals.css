@@ -234,6 +234,11 @@ section[id] {
   opacity: 0.24;
 }
 
+.hero-paused .eclat-orb,
+.hero-paused .animate-eclat-float {
+  animation-play-state: paused;
+}
+
 .eclat-glow {
   background: radial-gradient(
     closest-side,
@@ -281,7 +286,7 @@ section[id] {
 }
 
 .animate-eclat-rise {
-  animation: eclat-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eclat-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes eclat-fade {
@@ -296,7 +301,7 @@ section[id] {
 }
 
 .animate-eclat-fade {
-  animation: eclat-fade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eclat-fade 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes eclat-pop {
@@ -311,7 +316,7 @@ section[id] {
 }
 
 .animate-eclat-pop {
-  animation: eclat-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eclat-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes eclat-float {
@@ -362,7 +367,7 @@ section[id] {
 }
 
 .reveal.is-visible {
-  animation: eclat-reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eclat-reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 

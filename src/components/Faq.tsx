@@ -21,7 +21,7 @@ const faqs: FaqEntry[] = [
   {
     question: "Ai-je besoin d'un compte Microsoft ?",
     answer:
-      "Non. La version actuelle fonctionne en mode local : chaque profil a son propre pseudo hors ligne. La connexion Microsoft n'est pas encore disponible, donc les serveurs en ligne qui exigent une authentification Mojang refusent ces connexions.",
+      "Non. La version actuelle fonctionne en mode local : chaque profil a son propre pseudo hors ligne. La connexion Microsoft n'est pas encore disponible, donc les serveurs en ligne qui exigent une authentification Mojang refusent ces connexions. Tu peux en revanche rejoindre les serveurs Minecraft qui acceptent les joueurs avec une version crack de Minecraft.",
   },
   {
     question: "Pourquoi Windows affiche-t-il « Éditeur inconnu » ?",
@@ -60,7 +60,7 @@ const faqs: FaqEntry[] = [
   {
     question: "Puis-je jouer en multijoueur ?",
     answer:
-      "Le mode local convient au jeu en solo. La connexion Microsoft n'étant pas encore disponible, les serveurs en ligne qui exigent une authentification Mojang refusent ces connexions.",
+      "Oui. Le mode local utilise un pseudo hors ligne : tu peux rejoindre les serveurs Minecraft qui acceptent les joueurs avec une version crack de Minecraft. Les serveurs en ligne qui exigent une authentification Mojang refusent ces connexions, car la connexion Microsoft n'est pas encore disponible.",
   },
 ];
 

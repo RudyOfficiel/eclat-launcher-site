@@ -4,12 +4,13 @@ import {
   Download as DownloadIcon,
   ExternalLink,
   HardDrive,
+  LoaderCircle,
   Monitor,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { asset } from "../lib/asset";
 import { cn } from "../lib/cn";
-import { RELEASES_URL, REPO_URL, useRelease } from "../lib/release";
+import { RELEASES_URL, REPO_URL, useLatestDownload } from "../lib/release";
 import { ButtonLink, cardStyles } from "./ui";
 import { Reveal } from "./Reveal";
 
@@ -61,7 +62,7 @@ function InfoCard({
 }
 
 export function Download() {
-  const release = useRelease();
+  const { release, href, onClick, pending } = useLatestDownload();
 
   const requirements = [
     "Windows 10 (version 1803 ou plus récente) ou Windows 11, 64 bits",
@@ -81,6 +82,7 @@ export function Download() {
               alt=""
               loading="lazy"
               decoding="async"
+              fetchPriority="low"
               className="hero-backdrop absolute inset-0 -z-20 h-full w-full object-cover object-center"
             />
             <div
@@ -101,16 +103,25 @@ export function Download() {
 
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <ButtonLink
-                    href={release.downloadUrl}
+                    href={href}
+                    onClick={onClick}
+                    aria-busy={pending}
                     variant="primary"
                     size="lg"
                     className="w-full whitespace-nowrap sm:w-auto"
                   >
-                    <DownloadIcon
-                      className="h-[18px] w-[18px]"
-                      aria-hidden="true"
-                    />
-                    Télécharger pour Windows
+                    {pending ? (
+                      <LoaderCircle
+                        className="h-[18px] w-[18px] animate-spin"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <DownloadIcon
+                        className="h-[18px] w-[18px]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {pending ? "Vérification de la version…" : "Télécharger pour Windows"}
                   </ButtonLink>
                   <ButtonLink
                     href={RELEASES_URL}

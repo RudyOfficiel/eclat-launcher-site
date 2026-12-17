@@ -14,6 +14,8 @@ interface Shot {
   icon: LucideIcon;
   src: string;
   alt: string;
+  width: number;
+  height: number;
   portrait?: boolean;
 }
 
@@ -26,6 +28,8 @@ const shots: Shot[] = [
     icon: Home,
     src: "captures/01-accueil.png",
     alt: "Page d'accueil d'Éclat Launcher avec le profil actif, le bouton JOUER et le démarrage en 5 étapes.",
+    width: 1280,
+    height: 860,
   },
   {
     id: "mods",
@@ -35,6 +39,8 @@ const shots: Shot[] = [
     icon: Puzzle,
     src: "captures/02-mods.png",
     alt: "Onglet Mods d'Éclat Launcher montrant les mods les plus téléchargés sur Modrinth, dont Fabric API et Sodium.",
+    width: 1280,
+    height: 900,
   },
   {
     id: "mises-a-jour",
@@ -44,6 +50,8 @@ const shots: Shot[] = [
     icon: Sparkles,
     src: "captures/03-bandeau-mise-a-jour.png",
     alt: "Bandeau doré d'Éclat Launcher annonçant une mise à jour disponible au-dessus de la page d'accueil.",
+    width: 1280,
+    height: 900,
   },
   {
     id: "telechargement",
@@ -53,6 +61,8 @@ const shots: Shot[] = [
     icon: Download,
     src: "captures/04-telechargement-anime.gif",
     alt: "Aperçu animé du téléchargement d'une mise à jour dans Éclat Launcher, avec un anneau de progression doré.",
+    width: 450,
+    height: 525,
     portrait: true,
   },
 ];
@@ -154,20 +164,23 @@ export function Gallery() {
                         : undefined
                     }
                   >
-                    <img
-                      src={asset(shot.src)}
-                      alt={shot.alt}
-                      {...(shot.portrait ? {} : { width: 1280, height: 860 })}
-                      loading="lazy"
-                      decoding="async"
-                      className={cn(
-                        "block h-auto",
-                        shot.portrait
-                          ? "mx-auto max-h-[560px] w-auto max-w-full rounded-[12px]"
-                          : "w-full",
-                        selected && "animate-eclat-fade",
-                      )}
-                    />
+                    {selected && (
+                      <img
+                        src={asset(shot.src)}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                        decoding="async"
+                        className={cn(
+                          "block h-auto",
+                          shot.portrait
+                            ? "mx-auto max-h-[560px] w-auto max-w-full rounded-[12px]"
+                            : "w-full",
+                          "animate-eclat-fade",
+                        )}
+                      />
+                    )}
                   </div>
                 </div>
               );

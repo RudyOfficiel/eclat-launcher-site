@@ -1,20 +1,59 @@
-import { Check, Monitor, ShieldCheck, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, LoaderCircle, Monitor, ShieldCheck, Sparkles } from "lucide-react";
 import { asset } from "../lib/asset";
-import { REPO_URL, useRelease } from "../lib/release";
+import { cn } from "../lib/cn";
+import { REPO_URL, useLatestDownload } from "../lib/release";
 import { GithubIcon, WindowsIcon } from "./icons";
 import { ButtonLink } from "./ui";
 
 const guarantees = ["Sans compte", "Aucune télémétrie", "Licence MIT"];
 
 export function Hero() {
-  const release = useRelease();
+  const { release, href, onClick, pending } = useLatestDownload();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  // Les orbes et les badges flottants ne s'animent que lorsque le héros est
+  // visible et que l'onglet est actif : aucun calcul inutile pendant le reste
+  // du défilement.
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    let inView = true;
+    const sync = () => setPaused(!inView || document.hidden);
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries[0]?.isIntersecting ?? true;
+              sync();
+            },
+            { rootMargin: "100px 0px" },
+          )
+        : null;
+    observer?.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
 
   return (
-    <section id="accueil" className="relative isolate overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="accueil"
+      className={cn(
+        "relative isolate overflow-hidden",
+        paused && "hero-paused",
+      )}
+    >
       <div className="absolute inset-0 -z-20">
         <img
           src={asset("backgrounds/hero.jpg")}
           alt=""
+          decoding="async"
           className="hero-backdrop h-full w-full object-cover object-center"
           fetchPriority="high"
         />
@@ -42,13 +81,22 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <ButtonLink
-              href={release.downloadUrl}
+              href={href}
+              onClick={onClick}
+              aria-busy={pending}
               variant="primary"
               size="lg"
               className="w-full whitespace-nowrap sm:w-auto"
             >
-              <WindowsIcon className="h-[18px] w-[18px]" />
-              Télécharger pour Windows
+              {pending ? (
+                <LoaderCircle
+                  className="h-[18px] w-[18px] animate-spin"
+                  aria-hidden="true"
+                />
+              ) : (
+                <WindowsIcon className="h-[18px] w-[18px]" />
+              )}
+              {pending ? "Vérification de la version…" : "Télécharger pour Windows"}
             </ButtonLink>
             <ButtonLink
               href={REPO_URL}
