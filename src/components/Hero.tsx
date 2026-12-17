@@ -136,7 +136,7 @@ export function Hero() {
           <div className="relative rounded-[26px] border border-line-strong bg-panel/90 p-1.5 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)] sm:p-2">
             <div className="overflow-hidden rounded-[20px] border border-line bg-bg">
               <img
-                src={asset("captures/01-accueil.png")}
+                src={asset("captures/v0.8.2/01-accueil.png")}
                 width={1280}
                 height={900}
                 alt="La page d'accueil d'Éclat Launcher : pseudo du joueur, version 26.4 avec Fabric, bouton JOUER et étapes de lancement."

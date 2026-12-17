@@ -13,7 +13,7 @@ et Inter.
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
 Éclat Launcher est un projet indépendant, non approuvé ni associé à Mojang Studios ou Microsoft.
 
-![Capture de l'application affichée sur le site](public/captures/01-accueil.png)
+![Capture de l'application affichée sur le site](public/captures/v0.8.2/01-accueil.png)
 
 ## Contenu du site
 
@@ -73,8 +73,9 @@ index.html              page HTML (métadonnées, thème initial)
 public/
   brand/mark.svg        logo étoile
   backgrounds/hero.jpg  image de fond
-  captures/             captures de l'application
-  og-image.png          image de partage 1200 × 630
+  captures/v0.8.2/      captures de l'application (dossier versionné pour éviter
+                        les anciennes images en cache)
+  og-image-v0.8.2.png   image de partage 1200 × 630 de la version 0.8.2
   apple-touch-icon.png  icône 180 × 180 pour l'écran d'accueil mobile
   404.html              page d'erreur autonome
   robots.txt            autorisation des moteurs de recherche
